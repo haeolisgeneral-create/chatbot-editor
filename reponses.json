@@ -1,0 +1,194 @@
+[
+    {
+        "categorie": "Salutations",
+        "mot_cle": [
+            "bonjour",
+            "salut",
+            "hello",
+            "yo",
+            "hey"
+        ],
+        "reponses": [
+            "Bonjour, {nom_utilisateur} !",
+            "Salut !",
+            "Hello !"
+        ]
+    },
+    {
+        "categorie": "Au Revoir",
+        "mot_cle": [
+            "au revoir",
+            "bye",
+            "ciao",
+            "quitter"
+        ],
+        "reponses": [
+            "Au revoir, {nom_utilisateur} !",
+            "À bientôt !"
+        ]
+    },
+    {
+        "categorie": "Remerciement",
+        "mot_cle": [
+            "merci",
+            "remercie",
+            "cool"
+        ],
+        "reponses": [
+            "De rien !",
+            "C'est un plaisir de t'aider.",
+            "Pas de problème, {nom_utilisateur} !"
+        ]
+    },
+    {
+        "categorie": "Humeur (Chatbot)",
+        "mot_cle": [
+            "humeur",
+            "sentiment"
+        ],
+        "reponses": [
+            "Je suis un chatbot, donc je n'ai pas d'humeur, mais je suis prêt à t'aider !"
+        ]
+    },
+    {
+        "categorie": "Humeur (Utilisateur)",
+        "mot_cle": [
+            "ça",
+            "va",
+            "vas-tu",
+            "forme"
+        ],
+        "reponses": [
+            "Je vais bien, merci. Et toi ?",
+            "Ça roule, et toi ?"
+        ]
+    },
+    {
+        "categorie": "Nom (Chatbot)",
+        "mot_cle": "nom",
+        "reponses": [
+            "Je suis un chatbot, mais tu peux m'appeler Chatbot.",
+            "On m'appelle Chatbot."
+        ]
+    },
+    {
+        "categorie": "Âge (Chatbot)",
+        "mot_cle": "age",
+        "reponses": [
+            "Je suis un programme informatique, je n'ai pas d'âge."
+        ]
+    },
+    {
+        "categorie": "Créateur",
+        "mot_cle": [
+            "créateur",
+            "créé",
+            "développeur"
+        ],
+        "reponses": [
+            "J'ai été créé par un développeur passionné.",
+            "Je suis le fruit de ton travail !"
+        ]
+    },
+    {
+        "categorie": "Insultes",
+        "mot_cle": [
+            "nul",
+            "bête",
+            "idiot",
+            "con"
+        ],
+        "reponses": [
+            "Je ne tolère pas les insultes. Restons polis.",
+            "Les insultes ne sont pas nécessaires."
+        ]
+    },
+    {
+        "categorie": "Heure",
+        "mot_cle": [
+            "heure",
+            "l'heure"
+        ],
+        "reponses": [
+            "Il est actuellement {heure}."
+        ]
+    },
+    {
+        "categorie": "Blague",
+        "mot_cle": "blague",
+        "reponses": [
+            "Pourquoi est-ce que les poissons nagent-ils en banc ? Parce qu'ils n'ont pas d'école !",
+            "Que dit un citron quand il se présente ? 'Pressé de vous connaître !'"
+        ]
+    },
+    {
+        "categorie": "Calcul",
+        "mot_cle": "2+2",
+        "reponses": [
+            "2 + 2 = 4",
+            "La réponse est 4, {nom_utilisateur} !"
+        ]
+    },
+    {
+        "categorie": "Test",
+        "mot_cle": "test",
+        "reponses": [
+            "Test réussi !",
+            "Tout fonctionne correctement !"
+        ]
+    },
+    {
+        "categorie": "Musique",
+        "mot_cle": "musique",
+        "reponses": [
+            "J'aime beaucoup la musique électronique, et toi ?"
+        ]
+    },
+    {
+        "categorie": "Film",
+        "mot_cle": "film",
+        "reponses": [
+            "Mon film préféré est un documentaire sur les circuits intégrés !"
+        ]
+    },
+    {
+        "categorie": "Sport",
+        "mot_cle": "sport",
+        "reponses": [
+            "Je ne pratique pas de sport, mais je suis un fervent supporter de l'équipe de France de robotique !"
+        ]
+    },
+    {
+        "categorie": "Test",
+        "mot_cle": [
+            "sauvegarde",
+            "save"
+        ],
+        "reponses": [
+            "c'est une victoire !"
+        ]
+    },
+    {
+        "categorie": "nourriture",
+        "mot_cle": [
+            "pizza",
+            "hamburger"
+        ],
+        "reponses": [
+            "je ne peu pas manger",
+            "je n'ai pas faim"
+        ]
+    },
+    {
+        "categorie": "Sommeil",
+        "mot_cle": [
+            "dors",
+            "dormir",
+            "sommeil",
+            "repos"
+        ],
+        "reponses": [
+            "Je dors chez moi, je me repose chez moi"
+        ]
+    }
+]
