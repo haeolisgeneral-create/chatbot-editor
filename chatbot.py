@@ -16,9 +16,9 @@ STOP_WORDS = {
     "mes", "tes", "ses", "notre", "votre", "leur", "nos", "vos", "leurs", "un", "une",
     "que", "qui", "quoi", "quand", "ou", "comment", "pourquoi", "est", "es", "sont", "ete",
     "a", "as", "ont", "ai", "avoir", "etre", "au", "aux", "avec", "dans", "en",
-    "pour", "sur", "par", "c", "ca", "t", "s", "m", "j", "n", "y", "ne", "pas", "plus",
+    "pour", "sur", "par", "c", "t", "s", "m", "j", "n", "y", "ne", "pas", "plus",
     "veux", "veut", "peux", "peut", "suis", "cet", "cette", "ces", "tout", "tous", "v",
-    "si", "alors", "ainsi", "suite", "va", "vas", "ici", "la", "non", "oui", "ya", "deja"
+    "si", "alors", "ainsi", "suite", "vas", "ici", "la", "non", "oui", "ya", "deja"
 }
 # (On pourra l'agrandir plus tard)
 
@@ -56,6 +56,11 @@ def demander_nom_utilisateur():
         nom = "Utilisateur"  # Nom par défaut
     return nom
 
+#
+# 🧠 Dans chatbot.py
+# (Remplace 'envoyer_message' par cette version intelligente)
+#
+
 def envoyer_message():
     """Fonction pour envoyer le message de l'utilisateur."""
     message = entree_utilisateur.get()
@@ -67,29 +72,32 @@ def envoyer_message():
     zone_messages.insert(tk.END, f"{nom_utilisateur}: {message}\n", "utilisateur")
     zone_messages.config(state="disabled")
 
-    if unidecode(message.lower()) in ("au revoir", "bye", "ciao", "quitter"):
-        zone_messages.config(state="normal")
-        zone_messages.insert(tk.END, f"Chatbot: Au revoir, {nom_utilisateur} !\n", "chatbot")
-        zone_messages.config(state="disabled")
-        zone_messages.see(tk.END)
-        fenetre.after(1000, fenetre.destroy)
-        return
+    # --- SUPPRESSION DE L'ANCIENNE LOGIQUE "EN DUR" ---
+    # On ne vérifie plus "if message in ('bye', 'ciao')..." ici.
+    # On laisse le cerveau (obtenir_reponse) décider.
 
-    # On récupère les DEUX variables (brutes)
-    reponse_chatbot, mots_inconnus = obtenir_reponse(message)
+    # --- NOUVEL APPEL ---
+    # On récupère les 3 variables (dont les catégories !)
+    reponse_chatbot, mots_inconnus, categories_trouvees = obtenir_reponse(message)
 
-    # --- LA CORRECTION EST ICI ---
-    # On applique le formatage MAINTENANT
+    # Formatage de la réponse
     reponse_formatee = reponse_chatbot.format(heure=time.strftime("%H:%M"), nom_utilisateur=nom_utilisateur)
-    # --- FIN DE LA CORRECTION ---
 
     zone_messages.config(state="normal")
-    # On utilise la nouvelle variable formatée
-    zone_messages.insert(tk.END, f"Chatbot: {reponse_formatee}\n", "chatbot") 
+    zone_messages.insert(tk.END, f"Chatbot: {reponse_formatee}\n", "chatbot")
     zone_messages.config(state="disabled")
     zone_messages.see(tk.END)
 
-    # Le bloc d'apprentissage (reste identique)
+    # --- NOUVELLE LOGIQUE DE SORTIE ---
+    # On regarde si la catégorie "Au Revoir" a été déclenchée
+    # (Attention: Le nom "Au Revoir" doit être écrit EXACTEMENT comme dans ton JSON)
+    if "Au Revoir" in categories_trouvees:
+        # On laisse le temps de lire le message "À bientôt !"
+        fenetre.after(2000, fenetre.destroy) # Ferme après 2 secondes
+        return
+    # ----------------------------------
+
+    # Bloc d'apprentissage (inchangé)
     if mots_inconnus:
         zone_messages.update_idletasks() 
         mot_a_apprendre = mots_inconnus[0] 
@@ -117,39 +125,38 @@ def construire_index_inverse(liste_reponses):
             
     return index
 
+#
+# 🧠 Dans chatbot.py
+# (Remplace 'obtenir_reponse' par cette version)
+#
+
 def obtenir_reponse(message):
     """
     Fonction pour générer une réponse du chatbot.
-    CORRECTIF : Filtre les "stop words" avant l'analyse.
+    CORRECTIF : Renvoie maintenant (réponse, mots_inconnus, categories_trouvees)
     """
-    global index_inverse, STOP_WORDS # On a besoin de la nouvelle liste
+    global index_inverse, STOP_WORDS
 
     reponses_trouvees = []
-    categories_trouvees = set()
+    categories_trouvees = set() # On va renvoyer ça !
     mots_inconnus = []
 
     message_minus = unidecode(message.lower())
     mots_utilisateur = re.findall(r'\b\w+\b', message_minus)
 
-    # --- LE NOUVEAU FILTRE ---
-    # On crée une nouvelle liste qui ne contient QUE les mots utiles
     mots_filtres = []
     for mot in mots_utilisateur:
         if mot not in STOP_WORDS:
             mots_filtres.append(mot)
     
-    print(f"Debug: Mots filtrés: {mots_filtres}") # Pour qu'on voie ce qu'il se passe
-    # --- FIN DU FILTRE ---
+    print(f"Debug: Mots filtrés: {mots_filtres}")
 
-    # On ne boucle plus sur 'mots_utilisateur', mais sur 'mots_filtres'
     for mot in mots_filtres:
-        
         match_trouve = False
 
-        # 1. Recherche dans l'index inversé (match parfait)
+        # 1. Recherche exacte
         if mot in index_inverse:
             categorie, reponse_liste = index_inverse[mot]
-            
             if categorie not in categories_trouvees:
                 reponses_trouvees.append(random.choice(reponse_liste))
                 categories_trouvees.add(categorie)
@@ -158,13 +165,8 @@ def obtenir_reponse(message):
 
         # 2. Recherche Levenshtein
         if not match_trouve:
-            
-            # On n'a plus besoin du filtre len(mot) <= 3
-            # car les stop words s'en chargent !
-
             meilleure_distance = 100
             meilleur_match = None
-
             for mot_cle_index, (categorie, reponse_liste) in index_inverse.items():
                 distance = Levenshtein.distance(mot, mot_cle_index)
                 if distance < meilleure_distance:
@@ -181,17 +183,17 @@ def obtenir_reponse(message):
                     categories_trouvees.add(categorie)
                     match_trouve = True
         
-        # Ajout aux mots inconnus (ne se déclenchera plus pour "le", "la", etc.)
         if not match_trouve:
             mots_inconnus.append(mot)
 
-    # --- Assemblage Final ---
     if not reponses_trouvees:
         reponse_chatbot = "Je ne comprends pas encore."
     else:
         reponse_chatbot = " ".join(reponses_trouvees)
 
-    return reponse_chatbot, mots_inconnus
+    # --- MODIFICATION ICI ---
+    # On renvoie 3 choses maintenant !
+    return reponse_chatbot, mots_inconnus, categories_trouvees
 
 def effacer_messages():
     """Efface le contenu de la zone de messages."""

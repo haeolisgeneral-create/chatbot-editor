@@ -20,7 +20,8 @@
             "au revoir",
             "bye",
             "ciao",
-            "quitter"
+            "quitter",
+            "revoir"
         ],
         "reponses": [
             "Au revoir, {nom_utilisateur} !",
